@@ -102,8 +102,10 @@ public:
 	* @brief paramList() const override;
 	* @brief 回傳 BJT 的參數列表
 	* @return std::vector<std::string> 包含 BJT 參數名稱的列表
-	* @details 這個方法回傳一個包含 BJT 參數名稱的列表，例如 "Beta"、"Vbe_on"、"Vce_sat"、"Va"、"Is"、"Ic_max" 和 "Vce_max"。這個列表可以用於使用者界面或其他需要顯示或選擇參數的地方，幫助使用者了解可用的參數選項。
-	* @note 這個方法是 Transistor 類別的純虛擬方法，BJT 類別必須實作它以提供對 BJT 參數的描述。使用者界面可以通過這個方法獲取 BJT 的參數列表，以便動態生成參數輸入框或顯示參數資訊。
+    * @details 這個方法回傳一個包含 BJT 參數名稱的列表，例如 "Beta"、"Vbe_on"、"Vce_sat"、"Va"、"Is"、"Ic_max" 和 "Vce_max"。
+    * 這個列表可以用於使用者界面或其他需要顯示或選擇參數的地方，幫助使用者了解可用的參數選項。
+    * @note 這個方法是 Transistor 類別的純虛擬方法，BJT 類別必須實作它以提供對 BJT 參數的描述。
+    * 使用者界面可以通過這個方法獲取 BJT 的參數列表，以便動態生成參數輸入框或顯示參數資訊。
     * 
     */
     std::vector<std::string> paramList() const override;
@@ -120,8 +122,9 @@ public:
 	* @param errorMsg 如果參數無效，這個參數會被設置為錯誤訊息的內容
 	* @return bool 參數是否有效
 	* @param errorMsg 如果參數無效，這個參數會被設置為錯誤訊息的內容
-	* @details 這個方法檢查 BJT 的參數是否在合理的範圍內，例如 Beta 必須大於 0，Vbe_on 必須大於 0，Vce_sat 不能為負等等。如果有任何參數不合理，方法會回傳 false 並設置 errorMsg 
-    *          為對應的錯誤訊息。這個方法可以在使用者設定參數後調用，以確保模擬和分析使用的是有效的參數值。
+    * @details 這個方法檢查 BJT 的參數是否在合理的範圍內，例如 Beta 必須大於 0，Vbe_on 必須大於 0，Vce_sat 不能為負等等。
+    * 如果有任何參數不合理，方法會回傳 false 並設置 errorMsg
+    * 為對應的錯誤訊息。這個方法可以在使用者設定參數後調用，以確保模擬和分析使用的是有效的參數值。
     */
     bool validateParameters(std::string& errorMsg) const;
 
@@ -141,7 +144,8 @@ public:
 	* @brief transferCurve() const override;
 	* @brief 產生 BJT 的轉移特性曲線
 	* @return std::vector<Point> 包含轉移特性曲線點的列表
-	* @details 這個方法產生 BJT 的轉移特性曲線，返回一個包含 Point 結構的列表，每個 Point 包含 Ib 和對應的 Ic 值。這個曲線通常是在固定 Vce 的條件下生成的，表示 Ic 隨 Ib 變化的關係。
+    * @details 這個方法產生 BJT 的轉移特性曲線，返回一個包含 Point 結構的列表，每個 Point 包含 Ib 和對應的 Ic 值。
+    * 這個曲線通常是在固定 Vce 的條件下生成的，表示 Ic 隨 Ib 變化的關係。
 	* @example 例如，可以使用 transferCurve() 方法來生成 Ic vs Ib 的曲線，這對於分析 BJT 的增益和工作點非常有用。
     */
     std::vector<Point> transferCurve() const override;              // Ic vs Ib (固定 Vce)
@@ -153,7 +157,8 @@ public:
 	* @param Vce 集極-射極電壓，這個參數用於生成特定 Vce 下的 Ib vs Ic 曲線
 	* @return std::vector<Point> 包含轉移特性曲線點的列表
 	* @param Vce 集極-射極電壓，這個參數用於生成特定 Vce 下的 Ib vs Ic 曲線
-	* @details 這個方法根據給定的集極-射極電壓 Vce 產生 BJT 的轉移特性曲線，返回一個包含 Point 結構的列表，每個 Point 包含 Ib 和對應的 Ic 值。
+	* @details 這個方法根據給定的集極-射極電壓 Vce 產生 BJT 的轉移特性曲線，返回一個包含 Point 結構的列表，每個 Point 包含 Ib 
+    *          和對應的 Ic 值。
     *          這個曲線可以用於分析 BJT 在不同 Vce 下的增益和工作狀態，例如在主動區和飽和區之間的轉換。
     */
     std::vector<Point> transferCurve(double Vce) const;  // 給定 Vce 的轉移曲線
@@ -166,7 +171,8 @@ public:
     * @param Ib_end   Ib結束電流
     * @return std::vector<Point> 包含轉移特性曲線點的列表
     * @param Vce 集極-射極電壓，這個參數用於生成特定 Vce 下的 Ib vs Ic 曲線
-    * @details 這個方法根據給定的集極-射極電壓 Vce 產生 BJT 的轉移特性曲線，返回一個包含 Point 結構的列表，每個 Point 包含 Ib 和對應的 Ic 值。
+    * @details 這個方法根據給定的集極-射極電壓 Vce 產生 BJT 的轉移特性曲線，返回一個包含 Point 結構的列表，每個 Point 包含 Ib
+    *          和對應的 Ic 值。
     *          這個曲線可以用於分析 BJT 在不同 Vce 下的增益和工作狀態，例如在主動區和飽和區之間的轉換。
     */
     std::vector<Point> transferCurve(double Vce, double Ib_start, double Ib_end) const;
